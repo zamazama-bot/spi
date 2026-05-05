@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>試験結果 | SPI 対策サイト</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <span class="site-title">📚 SPI 対策サイト</span>
+  <nav>
+    <a href="index.html">ホーム</a>
+    <a href="practice.html">練習</a>
+    <a href="exam.html">模擬試験</a>
+    <a href="guide.html">解き方全集</a>
+    <a href="result.html" class="active">結果</a>
+  </nav>
+</header>
+
+<main>
+  <h1>試験結果</h1>
+
+  <!-- 結果なし -->
+  <div id="no-result" style="display:none">
+    <div class="card empty-state">
+      <div class="ei">📋</div>
+      <p>模擬試験をまだ受けていません。</p>
+      <a href="exam.html" class="btn btn-primary" style="margin-top:16px">模擬試験を受ける</a>
+    </div>
+  </div>
+
+  <!-- 結果あり -->
+  <div id="result-content" style="display:none">
+
+    <!-- スコアサマリー -->
+    <div class="card">
+      <div class="result-hero">
+        <div class="result-score-big" id="result-score-big">--</div>
+        <div class="result-score-label" id="result-score-label"></div>
+        <div class="result-breakdown" id="result-breakdown"></div>
+      </div>
+    </div>
+
+    <!-- アクションボタン -->
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px">
+      <button class="btn btn-primary" id="btn-retry-exam">もう一度受ける</button>
+      <a href="practice.html" class="btn btn-secondary">分野別練習へ</a>
+      <a href="index.html" class="btn btn-secondary">ホームへ</a>
+    </div>
+
+    <!-- 間違えた問題一覧 -->
+    <div class="card">
+      <div class="card-title">❌ 間違えた問題（解説付き）</div>
+      <div id="missed-questions"></div>
+    </div>
+
+  </div>
+</main>
+
+<script src="data/questions.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/result.js"></script>
+</body>
+</html>

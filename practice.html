@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>分野別練習 | SPI 対策サイト</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <span class="site-title">📚 SPI 対策サイト</span>
+  <nav>
+    <a href="index.html">ホーム</a>
+    <a href="practice.html" class="active">練習</a>
+    <a href="exam.html">模擬試験</a>
+    <a href="guide.html">解き方全集</a>
+    <a href="result.html">結果</a>
+  </nav>
+</header>
+
+<main>
+  <h1>分野別練習</h1>
+  <p class="subtitle">分野を選んで問題を解いてみよう。解答後に解説を確認できます。</p>
+
+  <!-- タブ -->
+  <div class="tab-bar">
+    <button class="tab-btn" data-cat="verbal">📝 言語</button>
+    <button class="tab-btn" data-cat="nonverbal">🔢 非言語</button>
+    <button class="tab-btn" data-cat="figure">📐 図形・数列</button>
+    <button class="tab-btn" data-cat="logic">🧩 論理推論</button>
+  </div>
+
+  <!-- 進捗バー -->
+  <div class="quiz-progress">
+    <div class="quiz-progress-text" id="prog-text">1 / 20 問</div>
+    <div class="prog-bar-wrap">
+      <div class="prog-bar-fill" id="prog-fill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <!-- 問題カード -->
+  <div class="question-card" id="quiz-card">
+    <div class="q-number" id="q-number">問題 1</div>
+    <span class="q-subcategory" id="q-sub"></span>
+    <div class="q-text" id="q-text"></div>
+    <div class="options-list" id="options-list"></div>
+
+    <div id="feedback" class="feedback-badge"></div>
+
+    <!-- 解説 -->
+    <div class="explanation-panel" id="explanation">
+      <div class="explanation-title">💡 解説</div>
+      <div class="explanation-text" id="explanation-text"></div>
+    </div>
+
+    <!-- コントロール -->
+    <div class="quiz-controls">
+      <button class="btn btn-secondary" id="btn-exp" style="display:none">解説を見る</button>
+      <button class="btn btn-primary" id="btn-next" style="display:none">次の問題 →</button>
+    </div>
+  </div>
+
+  <!-- 完了カード -->
+  <div class="card" id="done-card" style="display:none;text-align:center;padding:40px">
+    <div style="font-size:3rem;margin-bottom:12px">🎉</div>
+    <h2 style="margin-bottom:8px">セクション完了！</h2>
+    <p style="color:var(--text-muted);margin-bottom:20px">
+      正解数: <strong id="done-score">0</strong> / <strong id="done-total">0</strong> 問
+    </p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-primary" id="btn-retry">もう一度解く</button>
+      <a href="index.html" class="btn btn-secondary">ホームへ戻る</a>
+    </div>
+  </div>
+</main>
+
+<script src="data/questions.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/practice.js"></script>
+</body>
+</html>

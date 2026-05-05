@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPI 対策サイト</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <span class="site-title">📚 SPI 対策サイト</span>
+  <nav>
+    <a href="index.html" class="active">ホーム</a>
+    <a href="practice.html">練習</a>
+    <a href="exam.html">模擬試験</a>
+    <a href="guide.html">解き方全集</a>
+    <a href="result.html">結果</a>
+  </nav>
+</header>
+
+<main>
+  <h1>SPI 対策ダッシュボード</h1>
+  <p class="subtitle">SPI3 + CUBIC形式（モノタロウ対応）の問題で本番に備えよう</p>
+
+  <!-- 進捗カード -->
+  <div class="card">
+    <div class="card-title">📊 学習進捗</div>
+    <div id="progress-bars"></div>
+  </div>
+
+  <!-- 分野別練習 -->
+  <div class="card">
+    <div class="card-title">🎯 分野別練習</div>
+    <div class="category-grid" id="category-grid"></div>
+  </div>
+
+  <!-- 模擬試験 -->
+  <div class="card">
+    <div class="card-title">📝 模擬試験</div>
+    <div class="mode-grid" style="margin-bottom:16px">
+      <div class="mode-card" style="cursor:default">
+        <div class="mode-icon">🏫</div>
+        <div class="mode-name">SPI3 形式</div>
+        <div class="mode-desc">言語15問(15分) + 非言語15問(20分)<br>計30問・35分</div>
+      </div>
+      <div class="mode-card" style="cursor:default">
+        <div class="mode-icon">💼</div>
+        <div class="mode-name">CUBIC 形式</div>
+        <div class="mode-desc">言語・非言語・図形・論理<br>計38問・67分（モノタロウ対応）</div>
+      </div>
+    </div>
+    <a href="exam.html" class="btn btn-primary btn-lg">模擬試験を始める →</a>
+  </div>
+
+  <!-- 前回の結果 -->
+  <div class="card">
+    <div class="card-title">🏆 前回の模擬試験結果</div>
+    <div id="recent-result"></div>
+  </div>
+
+  <!-- リセット -->
+  <div style="text-align:right;margin-top:8px">
+    <button id="btn-reset" class="btn btn-secondary btn-sm">進捗をリセット</button>
+  </div>
+</main>
+
+<script src="data/questions.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>

@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>解き方全集 | SPI 対策サイト</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* ── ガイドページ専用 ── */
+.guide-nav {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px;
+}
+.guide-nav-btn {
+  padding: 8px 18px; border: 2px solid var(--border); border-radius: 999px;
+  background: white; cursor: pointer; font-size: .88rem; font-weight: 600;
+  font-family: inherit; color: var(--text-muted); transition: all .2s;
+}
+.guide-nav-btn:hover { border-color: var(--primary-light); color: var(--primary); }
+.guide-nav-btn.active { background: var(--primary); border-color: var(--primary); color: white; }
+
+.guide-section { display: none; }
+.guide-section.active { display: block; }
+
+/* アコーディオン */
+.sc { background: white; border-radius: var(--radius); box-shadow: 0 1px 4px rgba(0,0,0,.07); margin-bottom: 16px; overflow: hidden; }
+.sc-hdr {
+  display: flex; align-items: center; gap: 10px; padding: 15px 20px;
+  cursor: pointer; user-select: none; border-bottom: 1px solid transparent;
+  transition: background .15s;
+}
+.sc-hdr:hover { background: var(--bg); }
+.sc-hdr.open { border-bottom-color: var(--border); }
+.sc-title { font-size: 1rem; font-weight: 700; flex: 1; }
+.sc-icon { font-size: 1.35rem; }
+.sc-chev { color: var(--text-muted); font-size: .85rem; transition: transform .2s; }
+.sc-hdr.open .sc-chev { transform: rotate(180deg); }
+.sc-body { padding: 0 20px; max-height: 0; overflow: hidden; transition: max-height .4s ease, padding .4s ease; }
+.sc-body.open { max-height: 9000px; padding: 20px; }
+
+/* 公式ボックス */
+.fbox {
+  background: var(--primary-bg); border-left: 4px solid var(--primary);
+  border-radius: 0 8px 8px 0; padding: 14px 18px; margin-bottom: 16px;
+  font-size: .88rem; line-height: 2;
+}
+.fbox-title { font-weight: 700; color: var(--primary); margin-bottom: 6px; font-size: .82rem; }
+.fbox code {
+  display: inline-block; background: white; border: 1px solid #bfdbfe;
+  padding: 1px 7px; border-radius: 4px; font-family: monospace; font-size: .87rem;
+}
+
+/* ヒントボックス */
+.tip { background: #fffbeb; border-radius: 8px; padding: 12px 16px; margin-bottom: 14px; font-size: .88rem; line-height: 1.8; }
+.warn { background: #fef3c7; border-left: 4px solid #f59e0b; border-radius: 0 8px 8px 0; padding: 12px 16px; margin-bottom: 14px; font-size: .88rem; line-height: 1.8; }
+.success-tip { background: #f0fdf4; border-left: 4px solid var(--success); border-radius: 0 8px 8px 0; padding: 12px 16px; margin-bottom: 14px; font-size: .88rem; line-height: 1.8; }
+
+/* パターンリスト */
+.plist { list-style: none; padding: 0; margin-bottom: 16px; }
+.plist li { display: flex; gap: 10px; align-items: flex-start; padding: 9px 12px; border-radius: 8px; margin-bottom: 4px; font-size: .88rem; line-height: 1.7; background: var(--bg); }
+.plist li .pnum { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; background: var(--primary-light); color: white; border-radius: 50%; font-size: .7rem; font-weight: 700; flex-shrink: 0; margin-top: 2px; }
+
+/* 例題 */
+.ex { background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; font-size: .88rem; }
+.ex-lbl { font-weight: 700; color: #92400e; margin-bottom: 8px; font-size: .78rem; }
+.ex-q { font-weight: 600; margin-bottom: 8px; line-height: 1.7; white-space: pre-wrap; }
+.ex-ans { background: white; border-left: 3px solid var(--success); padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 8px; font-size: .85rem; line-height: 1.9; display: none; white-space: pre-wrap; }
+.ex-ans.vis { display: block; }
+.extog { background: none; border: 1px solid var(--success); color: var(--success); border-radius: 999px; padding: 3px 12px; font-size: .78rem; font-weight: 600; cursor: pointer; margin-top: 8px; font-family: inherit; transition: all .15s; }
+.extog:hover { background: var(--success); color: white; }
+
+/* 語彙テーブル */
+.vtbl { width: 100%; border-collapse: collapse; font-size: .86rem; margin-bottom: 16px; }
+.vtbl th { background: var(--primary); color: white; padding: 8px 12px; text-align: left; font-weight: 600; }
+.vtbl td { padding: 7px 12px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.6; }
+.vtbl tr:nth-child(even) td { background: #f8fafc; }
+.vtbl tr:hover td { background: var(--primary-bg); }
+
+/* セクション内見出し */
+.sh { font-size: .95rem; font-weight: 700; color: var(--primary); margin: 20px 0 10px; padding-bottom: 4px; border-bottom: 2px solid var(--primary-bg); }
+.sh:first-child { margin-top: 0; }
+
+/* 関係タグ */
+.rtag { display: inline-block; background: var(--primary-bg); color: var(--primary); font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; margin-right: 6px; white-space: nowrap; }
+.rrow { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; font-size: .88rem; padding: 6px 8px; border-radius: 6px; }
+.rrow:hover { background: var(--bg); }
+.rex { color: var(--text-muted); font-size: .83rem; }
+
+/* ステップ */
+.steps { counter-reset: step; list-style: none; padding: 0; margin-bottom: 16px; }
+.steps li { counter-increment: step; display: flex; gap: 12px; align-items: flex-start; margin-bottom: 8px; font-size: .88rem; line-height: 1.7; }
+.steps li::before { content: counter(step); display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; background: var(--primary); color: white; border-radius: 50%; font-size: .75rem; font-weight: 700; flex-shrink: 0; margin-top: 2px; }
+
+/* セクション区切り */
+.sec-divider { height: 1px; background: var(--border); margin: 20px 0; }
+
+/* 数式強調 */
+.math { font-family: monospace; background: #f1f5f9; padding: 1px 6px; border-radius: 3px; font-size: .9em; }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="site-title">📚 SPI 対策サイト</span>
+  <nav>
+    <a href="index.html">ホーム</a>
+    <a href="practice.html">練習</a>
+    <a href="exam.html">模擬試験</a>
+    <a href="guide.html" class="active">解き方全集</a>
+    <a href="result.html">結果</a>
+  </nav>
+</header>
+
+<main>
+  <h1>必ず覚えておくべき解き方全集</h1>
+  <p class="subtitle">よく出るパターンと解法を完全網羅。試験前にここだけ読めば基本問題は全部解ける。</p>
+
+  <div class="guide-nav">
+    <button class="guide-nav-btn active" data-target="sec-nv">🔢 非言語（計算）</button>
+    <button class="guide-nav-btn" data-target="sec-vb">📝 言語（国語）</button>
+    <button class="guide-nav-btn" data-target="sec-fig">📐 図形・数列</button>
+    <button class="guide-nav-btn" data-target="sec-logi">🧩 論理推論</button>
+  </div>
+
+<!-- ════════════════════════════════════════
+     非言語
+════════════════════════════════════════ -->
+<div class="guide-section active" id="sec-nv">
+
+  <!-- ① 速さ -->
+  <div class="sc">
+    <div class="sc-hdr open" data-c="speed"><span class="sc-icon">🚗</span><span class="sc-title">速さ・時間・距離</span><span class="sc-chev">▼</span></div>
+    <div class="sc-body open">
+
+      <div class="fbox">
+        <div class="fbox-title">📐 基本公式（丸暗記）</div>
+        速さ ＝ 距離 ÷ 時間　　距離 ＝ 速さ × 時間　　時間 ＝ 距離 ÷ 速さ<br>
+        <strong>単位変換：</strong><code>1km/h = 1000/3600 m/s ≈ 0.278 m/s</code><br>
+        <code>60km/h = 1000m/分</code>　　<code>72km/h = 20m/s</code>（よく使う）
+      </div>
+
+      <p class="sh">① 平均速度の落とし穴</p>
+      <div class="warn">⚠️ <strong>往復の平均速度は「速さの単純平均」ではない！</strong><br>
+        行き60km/h・帰り40km/hでも平均は50km/hにならない → 正解は <strong>48km/h</strong><br>
+        理由：時間が長くかかる遅い区間の影響が大きいため<br>
+        必ず <code>平均速度 = 総距離 ÷ 総時間</code> で計算する
+      </div>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題①</div>
+        <div class="ex-q">240kmの道のりを行きは時速60km、帰りは時速80kmで走った。往復の平均速度は何km/hか？</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">往復距離 = 240×2 = 480km
+行きの時間 = 240÷60 = 4時間
+帰りの時間 = 240÷80 = 3時間
+総時間 = 7時間
+平均速度 = 480÷7 ≈ <strong>68.6km/h</strong>（≠ 70km/h）</div>
+      </div>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題②</div>
+        <div class="ex-q">Aさんは家から駅まで時速4kmで歩いた。帰りは時速6kmで歩いた。往復の平均速度は何km/hか？</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">行き時間 = D÷4、帰り時間 = D÷6（Dを距離とおく）
+総時間 = D/4 + D/6 = 3D/12 + 2D/12 = 5D/12
+総距離 = 2D
+平均速度 = 2D ÷ (5D/12) = 24/5 = <strong>4.8km/h</strong>
+
+【別解・公式】2ab/(a+b) = 2×4×6/(4+6) = 48/10 = 4.8km/h</div>
+      </div>
+
+      <p class="sh">② 追いかけ算・旅人算</p>
+      <div class="fbox">
+        <div class="fbox-title">📐 追いかけ/旅人の公式</div>
+        <strong>追いかけ（同方向）：</strong>追いつく時間 ＝ 先行距離 ÷ (追う速さ − 逃げる速さ)<br>
+        <strong>向かい合う（反対方向）：</strong>出会う時間 ＝ 距離 ÷ (速さの合計)<br>
+        <strong>出発時刻が違う場合：</strong>先に出た側の「先行距離」を先に計算
+      </div>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題③</div>
+        <div class="ex-q">兄が家を出て5分後に弟が同じ道を追いかけた。兄の速さは60m/分、弟は100m/分。弟が兄に追いつくのは弟が出発して何分後か？</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">兄の先行距離 = 60 × 5 = 300m
+弟が追いつく時間 = 300 ÷ (100−60) = 300÷40 = <strong>7.5分後</strong></div>
+      </div>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題④</div>
+        <div class="ex-q">A地点とB地点（距離18km）から2人が同時に向かい合って歩く。甲の速さは時速4km、乙の速さは時速5km。何時間後に出会うか？</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">出会う時間 = 18 ÷ (4+5) = 18÷9 = <strong>2時間後</strong></div>
+      </div>
+
+      <p class="sh">③ 通過算（電車）</p>
+      <div class="fbox">
+        <div class="fbox-title">📐 通過する距離</div>
+        トンネル通過 ＝ トンネル＋電車の長さ<br>
+        人（棒）を通過 ＝ 電車の長さのみ<br>
+        2列車すれ違い ＝ 両方の長さの合計<br>
+        2列車追い越し ＝ 両方の長さの合計・速さは差
+      </div>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題⑤</div>
+        <div class="ex-q">長さ120mの列車が秒速25mで走っている。長さ380mの鉄橋を渡り切るのに何秒かかるか？</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">通過距離 = 380 + 120 = 500m
+時間 = 500÷25 = <strong>20秒</strong></div>
+      </div>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題⑥</div>
+        <div class="ex-q">秒速20mの列車Aと秒速15mの列車B（同方向）がある。AがBを追い越すのに30秒かかった。A・Bの長さの合計は何mか？</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">追い越し時の相対速度 = 20−15 = 5m/s
+通過距離（長さの合計）= 5 × 30 = <strong>150m</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ② 仕事算 -->
+  <div class="sc">
+    <div class="sc-hdr" data-c="work"><span class="sc-icon">⚙️</span><span class="sc-title">仕事算・水槽算</span><span class="sc-chev">▼</span></div>
+    <div class="sc-body">
+      <div class="fbox">
+        <div class="fbox-title">📐 解き方の2ステップ</div>
+        ① 仕事の全体量を <code>1</code> とおく<br>
+        ② Aがn日でできる → Aの1日の仕事量 = <code>1/n</code><br>
+        合わせてやる1日量 = <code>1/a + 1/b</code>　　完成日数 = <code>1÷(1/a+1/b)</code>
+      </div>
+      <div class="success-tip">✅ <strong>最小公倍数法（整数で解ける！）</strong><br>
+        A=12日・B=18日 → LCM(12,18)=36 を仕事量とおく<br>
+        A=36/12=3/日、B=36/18=2/日 → A+B=5/日 → 36÷5=7.2日
+      </div>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題①</div>
+        <div class="ex-q">Aだけでやると12日、Bだけでやると18日かかる仕事がある。A・B二人でやると何日かかるか？</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">LCM(12,18)=36 を全体量とおく
+A=3/日、B=2/日
+A+B=5/日
+完成日数 = 36÷5 = <strong>7.2日</strong></div>
+      </div>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題②</div>
+        <div class="ex-q">A・B・C の3人でやると4日で終わる。A・Bの2人でやると12日かかる。Cだけでやると何日かかるか？</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">A+B+C = 1/4、A+B = 1/12
+C = 1/4 − 1/12 = 3/12 − 1/12 = 2/12 = 1/6
+Cだけ = <strong>6日</strong></div>
+      </div>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題③（途中参加）</div>
+        <div class="ex-q">Aだけでやると20日かかる仕事を、Aが5日した後Bが加わり、さらに5日で終わった。Bだけでやると何日かかるか？</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">Aが5日でした量 = 5/20 = 1/4
+残り = 3/4
+(1/20 + 1/B) × 5 = 3/4
+1/20 + 1/B = 3/20
+1/B = 2/20 = 1/10
+Bだけ = <strong>10日</strong></div>
+      </div>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題④（水槽）</div>
+        <div class="ex-q">蛇口Aで満タンにするのに30分、蛇口Bで20分かかる。同時に開けると何分で満タンになるか？また満タンの状態から栓Cで空にするのに15分かかる。A・B・Cを同時に動かすと満タンから何分で空になるか？</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">【A・B同時】A=1/30、B=1/20 → 合計=2/60+3/60=5/60=1/12 → <strong>12分</strong>
+
+【A・B・C同時（満タンから）】C（排水）= 1/15（1分で1/15空にする）
+1分あたりの増減 = 1/30 + 1/20 − 1/15 = 2/60 + 3/60 − 4/60 = 1/60（増加）
+A・Bで注いでいる方が多いので空にはならない → <strong>空にならない</strong>
+
+【補足】A・Bを止めてCだけなら15分で空。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ③ 確率 -->
+  <div class="sc">
+    <div class="sc-hdr" data-c="prob"><span class="sc-icon">🎲</span><span class="sc-title">確率</span><span class="sc-chev">▼</span></div>
+    <div class="sc-body">
+      <div class="fbox">
+        <div class="fbox-title">📐 基本公式</div>
+        確率P ＝ 好ましい場合の数 ÷ 全体の場合の数<br>
+        <strong>組み合わせ：</strong><code>C(n,r) = n! / {r!(n-r)!}</code><br>
+        よく使う値：C(3,2)=3　C(4,2)=6　C(5,2)=10　C(6,2)=15　C(5,3)=10<br>
+        <strong>余事象：</strong><code>P(A) = 1 − P(Aでない)</code>
+      </div>
+      <div class="tip">💡 <strong>余事象が使える場面</strong>：「少なくとも1回〜」「〜以上」→ 反対（全部〜でない）を求めて1から引く方が楽</div>
+      <ul class="plist">
+        <li><span class="pnum">①</span><div><strong>コイン n回：</strong>全体=2ⁿ。C(n,r)で表r回の場合を数える</div></li>
+        <li><span class="pnum">②</span><div><strong>サイコロ：</strong>全体=6ⁿ。条件を満たす目の組み合わせを数える</div></li>
+        <li><span class="pnum">③</span><div><strong>玉（非復元）：</strong>C(全体,取り出し数)で分母。C(特定色,取り出し数)で分子</div></li>
+        <li><span class="pnum">④</span><div><strong>玉（復元あり）：</strong>毎回同じ確率 → 掛け算で求める</div></li>
+        <li><span class="pnum">⑤</span><div><strong>積が奇数：</strong>全部奇数のとき のみ。偶数が1つでも混じると積は偶数</div></li>
+      </ul>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題①（取り出し）</div>
+        <div class="ex-q">赤玉3個・白玉2個の袋から同時に2個取り出す。2個とも赤玉の確率は？</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">全体 = C(5,2) = 10通り
+赤2個 = C(3,2) = 3通り
+確率 = 3/10 = <strong>0.3</strong></div>
+      </div>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題②（コイン・余事象）</div>
+        <div class="ex-q">コインを4回投げるとき、少なくとも1回表が出る確率は？</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">余事象（全部裏）= (1/2)⁴ = 1/16
+少なくとも1回表 = 1 − 1/16 = <strong>15/16</strong></div>
+      </div>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題③（サイコロ）</div>
+        <div class="ex-q">大小2つのサイコロを振る。出た目の合計が7になる確率は？</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">全体 = 6×6 = 36通り
+合計7のペア：(1,6)(2,5)(3,4)(4,3)(5,2)(6,1) = 6通り
+確率 = 6/36 = <strong>1/6</strong></div>
+      </div>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題④（カード）</div>
+        <div class="ex-q">1〜6のカードから2枚引く。合計が8以上になる確率は？</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">全体 = C(6,2) = 15通り
+合計8以上のペア：(2,6)(3,5)(3,6)(4,5)(4,6)(5,6) = 6通り
+確率 = 6/15 = <strong>2/5</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ④ 損益算 -->
+  <div class="sc">
+    <div class="sc-hdr" data-c="profit"><span class="sc-icon">💰</span><span class="sc-title">損益算</span><span class="sc-chev">▼</span></div>
+    <div class="sc-body">
+      <div class="fbox">
+        <div class="fbox-title">📐 価格の関係（一本化して覚える）</div>
+        定価 ＝ 原価 × (1＋利益率)<br>
+        売価 ＝ 定価 × (1−値引率)<br>
+        利益 ＝ 売価 − 原価<br>
+        利益率 ＝ 利益 ÷ 原価 × 100%
+      </div>
+      <div class="warn">⚠️ <strong>値引きは必ず「定価」を基準に計算する！</strong><br>
+        「原価の20%引き」という表現は使わない。値引きは常に定価から。
+      </div>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題①</div>
+        <div class="ex-q">原価1500円の商品に原価の20%の利益を見込んで定価をつけた。定価の10%引きで販売したとき、利益は何円か？</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">定価 = 1500 × 1.2 = 1800円
+売価 = 1800 × 0.9 = 1620円
+利益 = 1620 − 1500 = <strong>120円</strong></div>
+      </div>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題②（利益率）</div>
+        <div class="ex-q">原価の30%増しで定価をつけ、定価の20%引きで販売した。利益率（原価に対して）は何%か？</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">原価を C とおく
+定価 = 1.3C
+売価 = 1.3C × 0.8 = 1.04C
+利益率 = (1.04C − C) / C = <strong>4%</strong>
+
+【重要】30%増し→20%引きでも4%しか利益が出ない点に注意</div>
+      </div>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題③（売価から原価を求める）</div>
+        <div class="ex-q">定価の25%引きで販売したところ売価が750円だった。定価はいくらか？また原価の20%増しで定価をつけたなら原価はいくらか？</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">売価 = 定価 × 0.75 = 750円
+定価 = 750 ÷ 0.75 = <strong>1000円</strong>
+原価 = 定価 ÷ 1.2 = 1000 ÷ 1.2 ≈ <strong>833円</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑤ 集合 -->
+  <div class="sc">
+    <div class="sc-hdr" data-c="set"><span class="sc-icon">🔵</span><span class="sc-title">集合（ベン図）</span><span class="sc-chev">▼</span></div>
+    <div class="sc-body">
+      <div class="fbox">
+        <div class="fbox-title">📐 2集合の公式</div>
+        |A∪B| ＝ |A| ＋ |B| − |A∩B|<br>
+        どちらも〜でない ＝ 全体 − |A∪B|<br>
+        最少の重複 ＝ |A| ＋ |B| − 全体　（負なら0）<br>
+        最大の重複 ＝ min(|A|, |B|)
+      </div>
+      <ol class="steps">
+        <li>「どちらも〜でない」を全体から引いて「少なくとも一方」の人数を出す</li>
+        <li>公式 |A|+|B|−x = 「少なくとも一方」 に代入して x（重複）を求める</li>
+      </ol>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題①（基本）</div>
+        <div class="ex-q">40人のクラスで数学が得意な人24人、英語が得意な人18人、どちらも得意でない人6人。両方得意な人は何人か？</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">少なくとも一方 = 40 − 6 = 34人
+24 + 18 − x = 34
+x = <strong>8人</strong></div>
+      </div>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題②（最少・最大）</div>
+        <div class="ex-q">100人のうち、Aが好きな人70人・Bが好きな人60人。両方好きな人の最少・最大を求めよ。</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">最少 = 70 + 60 − 100 = <strong>30人</strong>（これ以下にはなれない）
+最大 = min(70, 60) = <strong>60人</strong>（少ない方の全員が重複する場合）</div>
+      </div>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題③（3集合）</div>
+        <div class="ex-q">200人のうち、映画を観る人120人、本を読む人80人、どちらもしない人40人。両方する人は何人か？</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">少なくとも一方 = 200 − 40 = 160人
+120 + 80 − x = 160
+x = <strong>40人</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑥ 推論 -->
+  <div class="sc">
+    <div class="sc-hdr" data-c="reason"><span class="sc-icon">🧠</span><span class="sc-title">推論（大小比較・順序）</span><span class="sc-chev">▼</span></div>
+    <div class="sc-body">
+      <div class="tip">💡 <strong>攻略法：条件を「不等式」に変換して整理する</strong><br>
+        「AはBより重い」→ A &gt; B　と書き出して全条件を一本につなげる</div>
+      <ol class="steps">
+        <li>全条件を不等式（&gt; や &lt;）に変換して書き出す</li>
+        <li>共通の文字を介してつなげ、全順序を特定する</li>
+        <li>「確実に言えること」だけを選ぶ（不確定なものは選ばない）</li>
+      </ol>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題①（大小比較）</div>
+        <div class="ex-q">A〜Eの5人の体重を比べた。
+・AはBより重い　・CはAより重い
+・DはBより軽い　・EはCより重い
+最も軽いのは誰か？</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">整理：E &gt; C &gt; A &gt; B、D &lt; B
+全体：E &gt; C &gt; A &gt; B &gt; D
+最も軽い = <strong>D</strong></div>
+      </div>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題②（確実に言えること）</div>
+        <div class="ex-q">P〜Tの5人がテストを受けた。
+・QはPより高い　・RはQより高い
+・SはPより低い　・TはRより高い
+2番目に高いのは確実に誰か？</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">整理：T &gt; R &gt; Q &gt; P &gt; S
+1位=T、2位=<strong>R</strong>（確実）</div>
+      </div>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題③（整数条件）</div>
+        <div class="ex-q">2桁の整数で、次の全条件を満たすものはいくつか？
+①3の倍数　②十の位 &gt; 一の位　③各桁の和 = 12</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">桁の和=12・十の位&gt;一の位のペア：(9,3)(8,4)(7,5)
+93 = 3×31 ✓　84 = 3×28 ✓　75 = 3×25 ✓
+→ <strong>3個</strong>（93・84・75）</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑦ 鶴亀算 -->
+  <div class="sc">
+    <div class="sc-hdr" data-c="crane"><span class="sc-icon">🦢</span><span class="sc-title">鶴亀算・方程式文章題</span><span class="sc-chev">▼</span></div>
+    <div class="sc-body">
+      <div class="fbox">
+        <div class="fbox-title">📐 鶴亀算の2解法</div>
+        <strong>方法①（仮定法）：</strong>全部同じ種類と仮定して差を補正<br>
+        <strong>方法②（連立方程式）：</strong>個数をx・y、2つの条件を式にして解く
+      </div>
+      <ol class="steps">
+        <li>「何が2種類あるか」「合計が2つ与えられているか」確認</li>
+        <li>個数の合計 と 量の合計（足・金額など）を式にする</li>
+        <li>連立方程式を解く（加減法が速い）</li>
+      </ol>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題①（基本）</div>
+        <div class="ex-q">鶴と亀が合わせて10匹いる。足の合計は28本。鶴は何匹か？</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">【仮定法】全部亀(4本足)と仮定 → 足 = 4×10 = 40本
+実際より 40−28 = 12本 多い
+亀→鶴に変えるたびに足は4−2=2本減る
+鶴の数 = 12÷2 = <strong>6匹</strong>
+
+【連立方程式】鶴=x、亀=y
+x+y=10 ① 　2x+4y=28 ②
+②÷2：x+2y=14 ③
+③−① ：y=4、x=<strong>6匹</strong></div>
+      </div>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題②（金額）</div>
+        <div class="ex-q">1個80円のリンゴと1個120円のミカンを合わせて15個買い、合計1480円支払った。リンゴは何個か？</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">リンゴ=x、ミカン=y
+x+y=15 ①
+80x+120y=1480 ②
+①×80：80x+80y=1200 ③
+②−③：40y=280 → y=7
+x = 15−7 = <strong>8個</strong></div>
+      </div>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題③（年齢算）</div>
+        <div class="ex-q">現在、父は42歳、子は12歳。父の年齢が子の年齢の3倍になるのは何年後か？</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">x年後と置く
+42+x = 3(12+x)
+42+x = 36+3x
+6 = 2x
+x = <strong>3年後</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑧ 割合と比 -->
+  <div class="sc">
+    <div class="sc-hdr" data-c="ratio"><span class="sc-icon">📊</span><span class="sc-title">割合と比</span><span class="sc-chev">▼</span></div>
+    <div class="sc-body">
+      <div class="fbox">
+        <div class="fbox-title">📐 比の統一方法</div>
+        A:B=3:5、B:C=4:7 → Bを共通化<br>
+        A:B = 3:5 = 12:20<br>
+        B:C = 4:7 = 20:35<br>
+        A:B:C = 12:20:35 → A:C = <strong>12:35</strong><br><br>
+        <strong>%増減の計算：</strong><br>
+        <code>a%増し = ×(1+a/100)</code>　　<code>a%引き = ×(1-a/100)</code>
+      </div>
+      <div class="warn">⚠️ 20%増やして20%引いても元に戻らない！<br>
+        1 × 1.2 × 0.8 = <strong>0.96</strong>（4%減少）</div>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題①</div>
+        <div class="ex-q">A:B=2:3、B:C=4:5 のとき A:C を求めよ。</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">A:B = 2:3 = 8:12
+B:C = 4:5 = 12:15
+A:C = 8:15 → <strong>8:15</strong></div>
+      </div>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題②</div>
+        <div class="ex-q">ある数を25%増やした後、さらに20%減らした。元の数の何%になるか？</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">1 × 1.25 × 0.8 = <strong>1.0 = 100%</strong>
+（この組み合わせはちょうど元に戻る特殊ケース）</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /sec-nv -->
+
+<!-- ════════════════════════════════════════
+     言語
+════════════════════════════════════════ -->
+<div class="guide-section" id="sec-vb">
+
+  <!-- 二語関係 -->
+  <div class="sc">
+    <div class="sc-hdr open" data-c="twow"><span class="sc-icon">🔗</span><span class="sc-title">二語関係 ― 8パターン完全制覇</span><span class="sc-chev">▼</span></div>
+    <div class="sc-body open">
+      <div class="tip">💡 <strong>攻略の鉄則：まず関係を「言葉」で言語化してから選択肢を判断する</strong><br>
+        例）「医師：患者」→「職業者がサービスを提供する相手」→ この構造を選択肢から探す<br>
+        感覚で選ばず、必ず言語化してから比較する
+      </div>
+      <p class="sh">8つの関係パターン（例付き）</p>
+      <div class="rrow"><span class="rtag">①同義語・類義語</span>「始まり：スタート」「購入：買う」<span class="rex">→ 意味がほぼ同じ</span></div>
+      <div class="rrow"><span class="rtag">②対義語</span>「前進：後退」「勝利：敗北」「上昇：下降」<span class="rex">→ 意味が正反対</span></div>
+      <div class="rrow"><span class="rtag">③個体：分類（is-a）</span>「サクラ：植物」「犬：哺乳類」「バラ：花」<span class="rex">→ AはBの一種</span></div>
+      <div class="rrow"><span class="rtag">④部分：全体</span>「指：手」「葉：木」「原子：分子」<span class="rex">→ AはBの構成要素</span></div>
+      <div class="rrow"><span class="rtag">⑤道具：行為</span>「鉛筆：書く」「はさみ：切る」「望遠鏡：見る」<span class="rex">→ AはBに使う道具</span></div>
+      <div class="rrow"><span class="rtag">⑥原材料：製品</span>「小麦：パン」「牛乳：チーズ」「木材：家具」<span class="rex">→ AからBが作られる</span></div>
+      <div class="rrow"><span class="rtag">⑦職業：対象（者）</span>「医師：患者」「教師：生徒」「弁護士：依頼人」<span class="rex">→ AはBにサービスを提供</span></div>
+      <div class="rrow"><span class="rtag">⑧連続順序</span>「春：夏」「火曜日：水曜日」「1：2」<span class="rex">→ AのすぐあとがB</span></div>
+
+      <div class="warn">⚠️ <strong>引っかかりやすい組み合わせ</strong><br>
+        ③と④の混同：「犬：動物」は③（犬は動物の一種）/ 「尻尾：犬」は④（尻尾は犬の一部）<br>
+        ⑤と⑦の混同：「先生：教壇」（職業：道具）はどちらでもない → 別カテゴリ
+      </div>
+
+      <div class="ex">
+        <div class="ex-lbl">📝 例題①</div>
+        <div class="ex-q">「小麦：パン」と同じ関係を選べ。
+A. 農家：野菜　B. 牛乳：チーズ　C. 夏：スイカ　D. 店：商品</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">「小麦：パン」= 原材料→製品（⑥）
+B「牛乳：チーズ」も同じ原材料→製品 → <strong>B が正解</strong>
+A：職業→産物（異なる）、C：季節→旬の食物（異なる）</div>
+      </div>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題②</div>
+        <div class="ex-q">「指：手」と同じ関係を選べ。
+A. 東京：日本　B. 花びら：花　C. 犬：哺乳類　D. 木：森</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">「指：手」= 部分→全体（④）
+B「花びら：花」= 花びらは花の一部 → <strong>B が正解</strong>
+A：都市→国（含まれる関係だが③に近い）、C：個体→分類（③）、D：木→森は逆（部分→全体だがDは「木が集まって森」）</div>
+      </div>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題③</div>
+        <div class="ex-q">「医師：患者」と同じ関係を選べ。
+A. 上司：部下　B. 弁護士：依頼人　C. 親：子　D. 先輩：後輩</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">「医師：患者」= 職業者→サービスを受ける対象（⑦）
+B「弁護士：依頼人」= 法律サービス→受益者 → <strong>B が正解</strong>
+A・D：上下関係（指示命令系）、C：親子（産む/産まれる）</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 語句の意味 -->
+  <div class="sc">
+    <div class="sc-hdr" data-c="vocab"><span class="sc-icon">📖</span><span class="sc-title">語句の意味 ― 頻出語彙30選</span><span class="sc-chev">▼</span></div>
+    <div class="sc-body">
+      <div class="tip">💡 <strong>攻略法①：漢字のパーツから意味を推測する</strong><br>
+        例）「逡巡」→「逡」「巡」どちらも「ぐるぐる回る」→「ためらう」<br>
+        <strong>攻略法②：反意語で覚える</strong>（例：「冗長」↔「簡潔」）
+      </div>
+      <table class="vtbl">
+        <thead><tr><th>語句</th><th>読み</th><th>意味</th><th>対比・関連語</th></tr></thead>
+        <tbody>
+          <tr><td>逡巡</td><td>しゅんじゅん</td><td>ためらうこと</td><td>≈ 躊躇</td></tr>
+          <tr><td>齟齬</td><td>そご</td><td>食い違い・かみ合わない</td><td>↔ 合致</td></tr>
+          <tr><td>頓挫</td><td>とんざ</td><td>途中で行き詰まること</td><td>↔ 完遂</td></tr>
+          <tr><td>冗長</td><td>じょうちょう</td><td>長くてくどいこと</td><td>↔ 簡潔</td></tr>
+          <tr><td>恣意的</td><td>しいてき</td><td>自分勝手・根拠がない</td><td>↔ 客観的</td></tr>
+          <tr><td>敷衍</td><td>ふえん</td><td>詳しく説明・展開すること</td><td>↔ 要約</td></tr>
+          <tr><td>無聊</td><td>ぶりょう</td><td>退屈・慰めるものがない</td><td>≈ 倦怠</td></tr>
+          <tr><td>杜撰</td><td>ずさん</td><td>いい加減・不注意</td><td>↔ 丁寧・几帳面</td></tr>
+          <tr><td>僭越</td><td>せんえつ</td><td>自分の分を越えた行為</td><td>謙遜語として「僭越ながら」</td></tr>
+          <tr><td>忖度</td><td>そんたく</td><td>相手の心中を推し量ること</td><td>≈ 配慮（ただし過剰はNG）</td></tr>
+          <tr><td>拮抗</td><td>きっこう</td><td>互いに張り合い互角</td><td>≈ 拮抗状態・接戦</td></tr>
+          <tr><td>蓋然性</td><td>がいぜんせい</td><td>起こりうる確からしさ</td><td>≈ 可能性・確率</td></tr>
+          <tr><td>瑣末</td><td>さまつ</td><td>取るに足りない些細なこと</td><td>↔ 重要・本質</td></tr>
+          <tr><td>折衷</td><td>せっちゅう</td><td>複数案から良い点を採用</td><td>≈ 妥協案・ハイブリッド</td></tr>
+          <tr><td>漸進</td><td>ぜんしん</td><td>少しずつ進むこと</td><td>↔ 急進・革命</td></tr>
+          <tr><td>払拭</td><td>ふっしょく</td><td>きれいに取り除くこと</td><td>「不安を払拭する」</td></tr>
+          <tr><td>懸念</td><td>けねん</td><td>心配・気にかかること</td><td>≈ 危惧・憂慮</td></tr>
+          <tr><td>嗜好</td><td>しこう</td><td>好み・趣味的な好き嫌い</td><td>「嗜好品」</td></tr>
+          <tr><td>逡巡</td><td>しゅんじゅん</td><td>ためらって前に進めない</td><td>≈躊躇</td></tr>
+          <tr><td>隘路</td><td>あいろ</td><td>狭い道・物事の障害</td><td>「隘路を打開する」</td></tr>
+          <tr><td>饒舌</td><td>じょうぜつ</td><td>よくしゃべること・おしゃべり</td><td>↔ 寡黙</td></tr>
+          <tr><td>逡巡なく</td><td>—</td><td>ためらわずに</td><td>副詞的用法</td></tr>
+          <tr><td>辟易</td><td>へきえき</td><td>うんざりすること</td><td>「しつこさに辟易する」</td></tr>
+          <tr><td>進捗</td><td>しんちょく</td><td>物事が進んでいく様子</td><td>「進捗状況」</td></tr>
+          <tr><td>体裁</td><td>ていさい</td><td>外見・見かけ・格好</td><td>「体裁を繕う」</td></tr>
+          <tr><td>滋味</td><td>じみ</td><td>栄養的な旨み・深い味わい</td><td>「滋味あふれる文章」</td></tr>
+          <tr><td>矜持</td><td>きょうじ</td><td>プライド・自負心</td><td>≈ 誇り・プライド</td></tr>
+          <tr><td>逆説</td><td>ぎゃくせつ</td><td>一見矛盾するが真理をつく主張</td><td>≈ パラドックス</td></tr>
+          <tr><td>陳腐</td><td>ちんぷ</td><td>古くさくてつまらない</td><td>↔ 斬新・新奇</td></tr>
+          <tr><td>骨子</td><td>こっし</td><td>物事の中心・骨格</td><td>≈ 要点・骨格</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 語句の用法 -->
+  <div class="sc">
+    <div class="sc-hdr" data-c="usage"><span class="sc-icon">✏️</span><span class="sc-title">語句の用法 ― 正しい使い方の見極め方</span><span class="sc-chev">▼</span></div>
+    <div class="sc-body">
+      <div class="fbox">
+        <div class="fbox-title">📐 判断の3ステップ</div>
+        ① <strong>品詞を確認：</strong>動詞か形容動詞か名詞か → 文法的に合うか<br>
+        ② <strong>意味を確認：</strong>語本来の意味で文が成立するか<br>
+        ③ <strong>慣用的な使い方と照合：</strong>「〇〇が〜する」「〜を〇〇する」の形が自然か
+      </div>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題①「失笑」</div>
+        <div class="ex-q">正しい使い方はどれか？
+A. 面白い映画で失笑した
+B. 彼の失敗談に失笑が漏れた
+C. 失笑して大いに盛り上がった
+D. 彼女の発言が失笑をかった</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">「失笑」= 思わず笑いを漏らすこと（こらえきれず笑う・軽蔑で笑う）
+× A：面白いから笑うのは「失笑」ではなく「爆笑」
+✓ B：「漏れた」という表現が失笑と自然に合う → <strong>B が正解</strong>
+× C：「大いに盛り上がる」は失笑の意味と合わない
+✓ D：「失笑をかう」（軽蔑されて笑われる）も正しい用法</div>
+      </div>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題②「的確」</div>
+        <div class="ex-q">正しい使い方はどれか？
+A. 的確な心配をしている
+B. 的確な意見を述べた
+C. 的確に疲れた
+D. 的確な食事をした</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">「的確」= 的を射て正確なこと（判断・指摘・意見に使う）
+✓ B：「的確な意見・判断・指示」 → <strong>B が正解</strong>
+× A：「心配」に「的確」は使わない
+× C・D：感情・行動には使わない</div>
+      </div>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題③「刷新」</div>
+        <div class="ex-q">正しい使い方はどれか？
+A. 刷新した問題が起きた
+B. 組織を刷新する
+C. 刷新な考え方
+D. 刷新して体調を整えた</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">「刷新」= 旧来のものを完全に新しくすること（他動詞）
+✓ B：「組織・制度・メンバーを刷新する」 → <strong>B が正解</strong>
+× A：「刷新した問題」は「新たに生じた問題」と意味が変わる
+× C：形容動詞「刷新な〜」は使わない
+× D：「刷新して体調を整える」は文脈上意味不明</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 空欄補充 -->
+  <div class="sc">
+    <div class="sc-hdr" data-c="blank"><span class="sc-icon">🔤</span><span class="sc-title">空欄補充 ― 慣用表現と解き方</span><span class="sc-chev">▼</span></div>
+    <div class="sc-body">
+      <div class="tip">💡 <strong>攻略法：前後の文脈から「意味の核心」を特定 → 慣用表現と照合</strong><br>
+        「〜が通っている」→「筋」「道理」が来る → 選択肢を絞る
+      </div>
+      <table class="vtbl">
+        <thead><tr><th>慣用表現</th><th>意味</th><th>使い方例</th></tr></thead>
+        <tbody>
+          <tr><td>筋が通る</td><td>論理・道理が整合</td><td>「筋の通った話」</td></tr>
+          <tr><td>実を結ぶ</td><td>努力が成果をもたらす</td><td>「努力が実を結ぶ」</td></tr>
+          <tr><td>口が軽い</td><td>秘密を守れない</td><td>「彼は口が軽い」</td></tr>
+          <tr><td>口が堅い</td><td>秘密を守れる</td><td>「口が堅いので安心」</td></tr>
+          <tr><td>腰をかがめる</td><td>上半身を前に折る</td><td>「低い入口で腰をかがめた」</td></tr>
+          <tr><td>顔が広い</td><td>交友関係が広い</td><td>「あの人は業界で顔が広い」</td></tr>
+          <tr><td>手を焼く</td><td>扱いに困る</td><td>「やんちゃな子供に手を焼く」</td></tr>
+          <tr><td>目をつぶる</td><td>見て見ぬふりをする</td><td>「今回は目をつぶる」</td></tr>
+          <tr><td>白羽の矢が立つ</td><td>多くの中から選ばれる</td><td>「次期社長に白羽の矢が立った」</td></tr>
+          <tr><td>疲労が蓄積する</td><td>疲れが積み重なる</td><td>「疲労が蓄積して倒れた」</td></tr>
+          <tr><td>検討の余地がある</td><td>まだ考える必要がある</td><td>「改善の余地がある」</td></tr>
+          <tr><td>憂き目にあう</td><td>辛い目にあう</td><td>「解雇の憂き目にあった」</td></tr>
+          <tr><td>汚名を返上する</td><td>悪い評判を覆す</td><td>「汚名を返上したい」</td></tr>
+          <tr><td>名誉挽回</td><td>失った名誉を取り戻す</td><td>「名誉挽回のチャンス」</td></tr>
+        </tbody>
+      </table>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題①</div>
+        <div class="ex-q">「彼の説明は（　）が通っていて、誰もが納得した。」</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">「筋が通る」= 論理が一貫している → <strong>筋</strong>
+「道が通る」「線が通る」は慣用句として使わない</div>
+      </div>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題②</div>
+        <div class="ex-q">「長年の努力が（　）を結び、夢が実現した。」</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">「実を結ぶ」が正しい慣用表現 → <strong>実（み）</strong>
+「花を結ぶ」「芽を結ぶ」は使わない</div>
+      </div>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題③</div>
+        <div class="ex-q">「業務の（　）化を図るため、新システムを導入した。」</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">「業務の効率化」が最も一般的なビジネス表現 → <strong>効率</strong>
+「業務の合理化」も使えるが「人員削減」のニュアンスが入る場合がある</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /sec-vb -->
+
+<!-- ════════════════════════════════════════
+     図形・数列
+════════════════════════════════════════ -->
+<div class="guide-section" id="sec-fig">
+
+  <div class="sc">
+    <div class="sc-hdr open" data-c="seq"><span class="sc-icon">🔢</span><span class="sc-title">数列 ― 6パターン完全制覇</span><span class="sc-chev">▼</span></div>
+    <div class="sc-body open">
+      <div class="success-tip">✅ <strong>数列問題の黄金手順</strong><br>
+        ① 隣との「差」を書き出す<br>
+        ② 差が等差 → 差の差を見る<br>
+        ③ 差が等比 → ×n倍ルールを探す<br>
+        ④ 前2項の和 → フィボナッチ型<br>
+        ⑤ n²・n(n+1) → 差が1,3,5,7か2,4,6,8か確認
+      </div>
+      <ul class="plist">
+        <li><span class="pnum">①</span><div><strong>等差数列</strong>（差が一定）<br>例：2, 5, 8, 11, 14… （+3ずつ）<br>n項目 = 初項 + 公差×(n−1)</div></li>
+        <li><span class="pnum">②</span><div><strong>等比数列</strong>（比が一定）<br>例：3, 6, 12, 24, 48… （×2ずつ）<br>n項目 = 初項 × 公比^(n−1)</div></li>
+        <li><span class="pnum">③</span><div><strong>差が等差になる数列</strong><br>例：2, 5, 10, 17, 26… （差=3,5,7,9,11 → 奇数が増える）<br>→ 差数列を1段階掘り下げて考える</div></li>
+        <li><span class="pnum">④</span><div><strong>フィボナッチ型</strong>（前2項の和）<br>例：1, 1, 2, 3, 5, 8, 13, 21… <br>→ 前の2つを足すだけ</div></li>
+        <li><span class="pnum">⑤</span><div><strong>平方数（n²）</strong><br>例：1, 4, 9, 16, 25, 36… <br>差が 1,3,5,7,9,11（奇数列）</div></li>
+        <li><span class="pnum">⑥</span><div><strong>n(n+1)型</strong><br>例：2, 6, 12, 20, 30, 42… （1×2, 2×3, 3×4…）<br>差が 4,6,8,10（偶数列）</div></li>
+      </ul>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題①（差が等差）</div>
+        <div class="ex-q">次の数列の□に入る数は？
+5, 8, 13, 20, 29, □</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">差：3, 5, 7, 9, 11（奇数が+2ずつ増加）
+次の差 = 11
+29 + 11 = <strong>40</strong></div>
+      </div>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題②（差が等比）</div>
+        <div class="ex-q">次の数列の□に入る数は？
+2, 5, 11, 23, 47, □</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">差：3, 6, 12, 24（×2倍の等比数列）
+次の差 = 48
+47 + 48 = <strong>95</strong>
+
+【別解】各項 = 前の項×2 + 1
+47×2 + 1 = 95</div>
+      </div>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題③（特殊パターン）</div>
+        <div class="ex-q">次の数列の□に入る数は？
+1, 2, 4, 7, 11, 16, □</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">差：1, 2, 3, 4, 5（+1ずつ増加）
+次の差 = 6
+16 + 6 = <strong>22</strong></div>
+      </div>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題④（フィボナッチ応用）</div>
+        <div class="ex-q">次の数列の□に入る数は？
+2, 3, 5, 8, 13, 21, □</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">前2項の和：2+3=5, 3+5=8, 5+8=13, 8+13=21, 13+21=<strong>34</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sc">
+    <div class="sc-hdr" data-c="figpat"><span class="sc-icon">📐</span><span class="sc-title">図形・パターン問題</span><span class="sc-chev">▼</span></div>
+    <div class="sc-body">
+      <ul class="plist">
+        <li><span class="pnum">①</span><div><strong>マッチ棒・正方形の公式</strong><br>
+          正方形を横にn個並べる → 本数 = <code>3n + 1</code><br>
+          三角形をn個並べる → 本数 = <code>2n + 1</code><br>
+          一般化：初項と公差を見つけて等差数列として解く
+        </div></li>
+        <li><span class="pnum">②</span><div><strong>二乗の方程式</strong><br>
+          <code>2/x = x/8</code> の形 → x² = 2×8 = 16 → x = 4<br>
+          「等比中項」を求める問題
+        </div></li>
+        <li><span class="pnum">③</span><div><strong>文字・アルファベット列</strong><br>
+          A→C→E→G（1文字おき・奇数番目）<br>
+          A=1, B=2…Z=26 に変換して数列として解く
+        </div></li>
+        <li><span class="pnum">④</span><div><strong>グループ数列（1が1個・2が2個…）</strong><br>
+          1〜nグループの合計個数 = n(n+1)/2<br>
+          20番目の数：1〜5合計=15、1〜6合計=21 → 16〜21番目は「6」
+        </div></li>
+      </ul>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題①（マッチ棒）</div>
+        <div class="ex-q">正方形を横に10個並べるとき、マッチ棒は何本必要か？</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">1個=4本, 2個=7本, 3個=10本 → 差は3（等差）
+n個 = 3n+1
+n=10：3×10+1 = <strong>31本</strong></div>
+      </div>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題②（グループ数列）</div>
+        <div class="ex-q">「1,2,2,3,3,3,4,4,4,4,…」（1が1個・2が2個・…）。この数列の30番目の数は？</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">n(n+1)/2 で累積個数を確認
+n=7：7×8/2=28個目まで「7」
+n=8：8×9/2=36個目まで「8」
+29・30番目は「8」の範囲（29〜36番目） → <strong>8</strong></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /sec-fig -->
+
+<!-- ════════════════════════════════════════
+     論理推論
+════════════════════════════════════════ -->
+<div class="guide-section" id="sec-logi">
+
+  <!-- 命題 -->
+  <div class="sc">
+    <div class="sc-hdr open" data-c="prop"><span class="sc-icon">🔄</span><span class="sc-title">命題推論 ― 対偶・三段論法</span><span class="sc-chev">▼</span></div>
+    <div class="sc-body open">
+      <div class="fbox">
+        <div class="fbox-title">📐 命題の4つの変形（最重要）</div>
+        元の命題：<code>P → Q</code>（PならばQ）<br>
+        逆：<code>Q → P</code>　← <strong style="color:var(--error)">必ずしも成立しない</strong><br>
+        裏：<code>¬P → ¬Q</code>　← <strong style="color:var(--error)">必ずしも成立しない</strong><br>
+        対偶：<code>¬Q → ¬P</code>　← <strong style="color:var(--success)">元の命題と必ず同値！</strong>
+      </div>
+      <div class="warn">⚠️ <strong>SPIの頻出引っかけ</strong><br>
+        「Aならば必ずB」が真でも「BならばAは限らない」<br>
+        例）「犬は動物」が真でも「動物は犬」は偽
+      </div>
+      <div class="fbox">
+        <div class="fbox-title">📐 三段論法</div>
+        P→Q　かつ　Q→R　ならば　P→R が成立
+      </div>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題①（対偶）</div>
+        <div class="ex-q">「全社員は会議に参加した」「花子は会議に参加しなかった」から確実に言えることは？
+A. 花子は社員だ　B. 花子は社員でない　C. 会議は開催されなかった　D. 何も言えない</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">「全社員→会議参加」の対偶 = 「会議不参加→社員でない」
+花子は会議不参加 → 花子は社員でない → <strong>B</strong></div>
+      </div>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題②（三段論法）</div>
+        <div class="ex-q">条件1：PならばQである　条件2：QならばRではない
+Pであるとき確実に言えることは？
+A. Rである　B. Rでない　C. QかつR　D. 何も言えない</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">P→Q（条件1）かつ Q→¬R（条件2）
+三段論法：P→¬R
+Pのとき確実に「Rでない」 → <strong>B</strong></div>
+      </div>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題③（必要条件・十分条件）</div>
+        <div class="ex-q">「努力した人だけが合格する」この文から確実に言えることは？
+A. 合格した人は努力した　B. 努力すれば合格する　C. 努力しなければ落ちる　D. A・Cの両方</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">「〜だけが合格する」= 合格するためには努力が必要条件
+= 「合格 → 努力した」が成立
+対偶：「努力しなかった → 不合格」も成立
+A：「合格した→努力した」✓
+B：「努力した→合格」は言えない（十分条件ではない）
+C：Aの対偶なので✓
+→ <strong>D（A・Cの両方）</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 対応関係 -->
+  <div class="sc">
+    <div class="sc-hdr" data-c="match"><span class="sc-icon">📋</span><span class="sc-title">対応関係 ― 表で確実に解く</span><span class="sc-chev">▼</span></div>
+    <div class="sc-body">
+      <div class="success-tip">✅ <strong>必ず「表」を書く！ 絶対に頭の中だけで解こうとしない</strong><br>
+        縦：人名　横：属性（職業・色など）を並べて ✓・✗ を埋める</div>
+      <ol class="steps">
+        <li>「〜でも〜でもない」→ その行に✗を2つ入れる</li>
+        <li>ある行・列に✗が(選択肢数−1)個揃ったら残りが✓で確定</li>
+        <li>✓が確定した列の他の行にはすべて✗を入れる（1対1対応）</li>
+        <li>連鎖させて残りを埋める</li>
+      </ol>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題①（基本）</div>
+        <div class="ex-q">赤木・青山・白石・黒川の4人が医師・弁護士・教師・エンジニアをそれぞれ1つ担当。
+・赤木は医師でも弁護士でもない
+・白石は教師だ
+・青山はエンジニアでない
+赤木の職業は？</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">白石=教師 が確定 → 他全員✗（教師）
+赤木：医師✗・弁護士✗・教師✗（白石）→ エンジニア確定
+青山：エンジニア✗（赤木）・教師✗（白石）→ 医師か弁護士
+→ 赤木 = <strong>エンジニア</strong></div>
+      </div>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題②（やや難）</div>
+        <div class="ex-q">A・B・C・Dが月〜木の4日間を1日ずつ担当する。
+・Aは火曜日でない
+・Bは月曜日と水曜日でない
+・CはDの翌日だ
+AとCが担当する曜日の組は？</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">「CはDの翌日」→ C・Dは隣接。C-D のペア候補：(火,水)(水,木)
+Bは月・水✗ → Bは火か木
+【C=火・D=水の場合】Aは火✗ → AはBでない日に → A=月か木、B=残り
+【C=水・D=木の場合】C=水、D=木。Aは火✗ → A=月。B=火（月・水✗なのでOK）
+確認：A=月、B=火、C=水、D=木 ✓
+→ <strong>A=月曜日・C=水曜日</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 順序関係 -->
+  <div class="sc">
+    <div class="sc-hdr" data-c="order"><span class="sc-icon">📏</span><span class="sc-title">順序関係 ― 不等式で一本化する</span><span class="sc-chev">▼</span></div>
+    <div class="sc-body">
+      <div class="tip">💡 <strong>攻略法：全条件を不等式（&gt;）に変換して書き出し、つなげる</strong><br>
+        「AはBより大きい」→ A &gt; B、「CはBとAの間」→ A &gt; C &gt; B
+      </div>
+      <div class="warn">⚠️ 「確実に言えること」だけを選ぶ！<br>
+        不等式でつながらない関係は「どちらとも言えない」→ 選択肢に含めない</div>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題①</div>
+        <div class="ex-q">A〜Eの5人がレースをした結果：
+・AはBより先にゴール　・CはAより先にゴール
+・DはBより後にゴール　・EはCより先にゴール
+2位は確実に誰か？</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">E &gt; C &gt; A &gt; B &gt; D
+1位=E、<strong>2位=C</strong>（確実）</div>
+      </div>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題②（不確定あり）</div>
+        <div class="ex-q">A〜Dの4人の身長：
+・AはBより高い　・CはBより高い　・DはAより低い
+確実に言えることはどれか？
+ア. DはBより低い　イ. CはAより高い　ウ. DはCより低い</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">確定した関係：A &gt; B（AはBより高い）、C &gt; B（CはBより高い）、A &gt; D（DはAより低い）
+ア：D &lt; A &gt; B → DとBの関係は不明 → <strong>不確定</strong>
+イ：CとAの大小は不明（どちらも &gt; Bだが相互不明）→ <strong>不確定</strong>
+ウ：D &lt; A、CとAの関係不明 → DとCも不確定 → <strong>不確定</strong>
+→ <strong>ア・イ・ウすべて確実とは言えない</strong></div>
+      </div>
+      <div class="ex">
+        <div class="ex-lbl">📝 例題③（位置関係）</div>
+        <div class="ex-q">6人が1列に並んでいる。
+・太郎は左から3番目　・花子は太郎のすぐ右隣
+・次郎は花子より右
+次郎が取りうる位置として正しいのは？</div>
+        <button class="extog">解答を見る</button>
+        <div class="ex-ans">太郎=3番目、花子=4番目（太郎の右隣）
+次郎は花子より右 → 5番目か6番目
+→ <strong>5番目または6番目</strong></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /sec-logi -->
+
+</main>
+
+<script>
+/* タブ切り替え */
+document.querySelectorAll('.guide-nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.guide-nav-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.guide-section').forEach(s => s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.target).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+/* アコーディオン */
+document.querySelectorAll('.sc-hdr').forEach(hdr => {
+  hdr.addEventListener('click', () => {
+    hdr.classList.toggle('open');
+    hdr.nextElementSibling.classList.toggle('open');
+  });
+});
+
+/* 解答トグル */
+document.querySelectorAll('.extog').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const ans = btn.nextElementSibling;
+    const show = ans.classList.toggle('vis');
+    btn.textContent = show ? '解答を閉じる' : '解答を見る';
+  });
+});
+</script>
+</body>
+</html>

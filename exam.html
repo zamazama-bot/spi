@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模擬試験 | SPI 対策サイト</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <span class="site-title">📚 SPI 対策サイト</span>
+  <nav>
+    <a href="index.html">ホーム</a>
+    <a href="practice.html">練習</a>
+    <a href="exam.html" class="active">模擬試験</a>
+    <a href="guide.html">解き方全集</a>
+    <a href="result.html">結果</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ① モード選択 -->
+  <div id="view-select">
+    <h1>模擬試験</h1>
+    <p class="subtitle">試験形式を選んでスタートしてください。</p>
+
+    <div class="card">
+      <div class="card-title">試験形式を選択</div>
+      <div class="mode-grid">
+        <div class="mode-card" id="mode-spi3">
+          <div class="mode-icon">🏫</div>
+          <div class="mode-name">SPI3 形式</div>
+          <div class="mode-desc">
+            言語 15問 (15分)<br>
+            非言語 15問 (20分)<br>
+            合計 30問 · 35分
+          </div>
+        </div>
+        <div class="mode-card" id="mode-cubic">
+          <div class="mode-icon">💼</div>
+          <div class="mode-name">CUBIC 形式</div>
+          <div class="mode-desc">
+            言語 8問 (10分)<br>
+            非言語 12問 (22分)<br>
+            図形 8問 (10分)<br>
+            論理 10問 (25分)<br>
+            合計 38問 · 67分
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="background:#fffbeb;border:1px solid #fde68a">
+      <div class="card-title" style="color:#92400e">⚠️ 受験上の注意</div>
+      <ul style="padding-left:20px;font-size:.9rem;line-height:2;color:#78350f">
+        <li>セクション間は自動で進みます。戻ることはできません。</li>
+        <li>制限時間が来ると自動的に次のセクションに移ります。</li>
+        <li>回答後すぐに正誤が表示されます（本番と異なります）。</li>
+        <li>結果はLocalStorageに保存されます。</li>
+      </ul>
+    </div>
+
+    <button class="btn btn-primary btn-lg" id="btn-start-exam" disabled>
+      試験を開始する →
+    </button>
+  </div>
+
+  <!-- ② セクション案内 -->
+  <div id="view-intro" style="display:none">
+    <div class="card">
+      <div class="section-intro">
+        <div class="section-badge" id="intro-section-num">セクション 1 / 2</div>
+        <h2 id="intro-section-name">言語セクション</h2>
+        <div class="section-info-grid">
+          <div class="section-info-item">
+            <div class="val" id="intro-q-count">15</div>
+            <div class="lbl">問題数</div>
+          </div>
+          <div class="section-info-item">
+            <div class="val" id="intro-minutes">15</div>
+            <div class="lbl">制限時間（分）</div>
+          </div>
+        </div>
+        <p style="color:var(--text-muted);font-size:.9rem;margin-bottom:28px">
+          準備ができたらスタートボタンを押してください。<br>タイマーがすぐに始まります。
+        </p>
+        <button class="btn btn-primary btn-lg" id="btn-start-section">
+          スタート →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ③ 問題解答 -->
+  <div id="view-running" style="display:none">
+    <!-- 試験ヘッダー -->
+    <div class="exam-header">
+      <div>
+        <div class="exam-section-name" id="exam-section-name">言語</div>
+        <div class="exam-section-count" id="exam-section-num">セクション 1 / 2</div>
+      </div>
+      <div class="timer-wrap">
+        <span class="timer-icon">⏱</span>
+        <span class="timer-display" id="timer-display">00:00</span>
+      </div>
+    </div>
+
+    <!-- 進捗 -->
+    <div class="quiz-progress">
+      <div class="quiz-progress-text" id="exam-q-num">問 1 / 15</div>
+      <div class="prog-bar-wrap">
+        <div class="prog-bar-fill" id="exam-prog-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <!-- 問題 -->
+    <div class="question-card">
+      <span class="q-subcategory" id="exam-q-sub"></span>
+      <div class="q-text" id="exam-q-text"></div>
+      <div class="options-list" id="exam-options"></div>
+
+      <div id="exam-feedback" style="margin-top:14px;font-size:.9rem"></div>
+
+      <div class="quiz-controls">
+        <button class="btn btn-primary" id="btn-exam-next" style="display:none">次へ →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ④ 完了（自動遷移） -->
+  <div id="view-done" style="display:none">
+    <div class="card" style="text-align:center;padding:48px">
+      <div style="font-size:3rem;margin-bottom:16px">✅</div>
+      <h2>試験終了！</h2>
+      <p style="color:var(--text-muted);margin-top:8px">結果ページに移動します…</p>
+    </div>
+  </div>
+
+</main>
+
+<script src="data/questions.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/timer.js"></script>
+<script src="js/exam.js"></script>
+</body>
+</html>
