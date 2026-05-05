@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2時間チートシート | SPI 対策サイト</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+body { font-size: 15px; }
+
+.cs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.card {
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  padding: 18px 20px;
+  border-top: 4px solid var(--primary);
+}
+.card.green  { border-top-color: #22c55e; }
+.card.orange { border-top-color: #f97316; }
+.card.purple { border-top-color: #a855f7; }
+.card.red    { border-top-color: #ef4444; }
+.card.teal   { border-top-color: #14b8a6; }
+.card.pink   { border-top-color: #ec4899; }
+
+.card-title {
+  font-size: 1rem;
+  font-weight: 800;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── 三角図 共通 ── */
+.triangle-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 8px 0 14px;
+}
+.tri {
+  position: relative;
+  width: 130px;
+  height: 110px;
+}
+.tri svg {
+  width: 130px;
+  height: 110px;
+}
+.tri-top {
+  position: absolute;
+  top: 4px; left: 50%;
+  transform: translateX(-50%);
+  font-weight: 800; font-size: 1.05rem;
+  text-align: center;
+}
+.tri-bl {
+  position: absolute;
+  bottom: 6px; left: 8px;
+  font-weight: 800; font-size: 1.05rem;
+}
+.tri-br {
+  position: absolute;
+  bottom: 6px; right: 8px;
+  font-weight: 800; font-size: 1.05rem;
+}
+.tri-op {
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  font-size: .72rem; color: #888;
+  white-space: nowrap;
+}
+.tri-label {
+  font-size: .78rem;
+  color: #64748b;
+  text-align: center;
+  margin-top: 2px;
+}
+
+/* ── 公式行 ── */
+.frow {
+  background: #f0f9ff;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: .85rem;
+  line-height: 1.9;
+  margin-bottom: 8px;
+}
+.frow.green-bg { background: #f0fdf4; }
+.frow.orange-bg { background: #fff7ed; }
+.frow.purple-bg { background: #faf5ff; }
+.frow.red-bg { background: #fff1f2; }
+.frow.teal-bg { background: #f0fdfa; }
+
+.frow strong { color: #1e3a5f; }
+.frow code {
+  background: white;
+  border: 1px solid #e2e8f0;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: .85rem;
+}
+
+/* ── ベン図 ── */
+.venn-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 10px 0;
+}
+.venn {
+  position: relative;
+  width: 180px;
+  height: 90px;
+}
+.venn svg { width: 180px; height: 90px; }
+.venn-a, .venn-b, .venn-c {
+  position: absolute;
+  font-size: .75rem;
+  font-weight: 700;
+}
+.venn-a { top: 30px; left: 18px; color: #3b82f6; }
+.venn-b { top: 30px; right: 18px; color: #f97316; }
+.venn-c { top: 40px; left: 50%; transform: translateX(-50%); color: #8b5cf6; font-size: .7rem; }
+
+/* ── 数列図 ── */
+.seq-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 8px 0;
+  flex-wrap: wrap;
+}
+.seq-box {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  background: var(--primary-bg);
+  border: 2px solid var(--primary-light);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: .9rem;
+  color: var(--primary);
+}
+.seq-arr {
+  font-size: .75rem;
+  color: #94a3b8;
+  text-align: center;
+}
+.seq-diff {
+  font-size: .7rem;
+  color: #f97316;
+  font-weight: 700;
+}
+
+/* ── 割合図 ── */
+.ratio-bar {
+  height: 36px;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  margin: 10px 0 6px;
+  border: 2px solid #e2e8f0;
+}
+.ratio-seg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .72rem;
+  font-weight: 700;
+  color: white;
+}
+
+/* ── コツリスト ── */
+.tip-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.tip-list li {
+  padding: 6px 0;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: .85rem;
+  line-height: 1.7;
+  display: flex;
+  gap: 8px;
+}
+.tip-list li:last-child { border-bottom: none; }
+.tip-list .icon { font-size: 1rem; flex-shrink: 0; }
+
+/* ── 確率図 ── */
+.prob-tree {
+  font-size: .82rem;
+  font-family: monospace;
+  line-height: 1.9;
+  background: #f8fafc;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 8px 0;
+}
+
+.badge {
+  display: inline-block;
+  background: var(--primary);
+  color: white;
+  font-size: .7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-right: 4px;
+}
+.badge.green { background: #22c55e; }
+.badge.orange { background: #f97316; }
+
+.divider { height: 1px; background: #f1f5f9; margin: 10px 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="site-title">📚 SPI 対策サイト</span>
+  <nav>
+    <a href="index.html">ホーム</a>
+    <a href="practice.html">練習</a>
+    <a href="exam.html">模擬試験</a>
+    <a href="guide.html">解き方全集</a>
+    <a href="result.html">結果</a>
+  </nav>
+</header>
+
+<main>
+  <h1>⚡ 2時間チートシート</h1>
+  <p class="subtitle">図で丸暗記。これだけ覚えれば本番で使える。</p>
+
+  <div class="cs-grid">
+
+    <!-- ① はじき -->
+    <div class="card">
+      <div class="card-title">🚗 速さ・時間・距離（はじき）</div>
+      <div class="triangle-wrap">
+        <div class="tri">
+          <svg viewBox="0 0 130 110">
+            <polygon points="65,8 10,100 120,100" fill="#dbeafe" stroke="#3b82f6" stroke-width="2.5"/>
+            <line x1="65" y1="8" x2="65" y2="100" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="4,3"/>
+          </svg>
+          <div class="tri-top" style="color:#1d4ed8">距 き</div>
+          <div class="tri-bl" style="color:#1d4ed8">速 は</div>
+          <div class="tri-br" style="color:#1d4ed8">時 じ</div>
+          <div class="tri-op">× ÷</div>
+        </div>
+        <div class="tri-label">隠したい文字を指で隠すと式がわかる</div>
+      </div>
+      <div class="frow">
+        <strong>き</strong>を隠す → <code>は × じ</code>（距離＝速さ×時間）<br>
+        <strong>は</strong>を隠す → <code>き ÷ じ</code>（速さ＝距離÷時間）<br>
+        <strong>じ</strong>を隠す → <code>き ÷ は</code>（時間＝距離÷速さ）
+      </div>
+      <div class="frow" style="background:#fef9c3">
+        ⚠️ 往復平均速度は <code>2ab ÷ (a+b)</code><br>
+        例）行き60・帰り40 → <code>2×60×40÷100 = 48km/h</code>
+      </div>
+    </div>
+
+    <!-- ② みはじ（仕事算） -->
+    <div class="card green">
+      <div class="card-title">🔧 仕事算（ぜんぶ1）</div>
+      <div class="triangle-wrap">
+        <div class="tri">
+          <svg viewBox="0 0 130 110">
+            <polygon points="65,8 10,100 120,100" fill="#dcfce7" stroke="#22c55e" stroke-width="2.5"/>
+            <line x1="65" y1="8" x2="65" y2="100" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="4,3"/>
+          </svg>
+          <div class="tri-top" style="color:#166534">全体<br><small style="font-size:.65rem">（＝1）</small></div>
+          <div class="tri-bl" style="color:#166534">速度</div>
+          <div class="tri-br" style="color:#166534">日数</div>
+          <div class="tri-op">× ÷</div>
+        </div>
+        <div class="tri-label">全体の仕事量を「1」とおく</div>
+      </div>
+      <div class="frow green-bg">
+        A が x 日・B が y 日でできる仕事を<br>
+        2人でやると → <code>1 ÷ (1/x + 1/y)</code> 日<br><br>
+        A の1日分 ＝ <code>1/x</code>　B の1日分 ＝ <code>1/y</code>
+      </div>
+      <div class="frow green-bg">
+        例）A:6日・B:4日 → 1日計 <code>1/6+1/4 = 5/12</code><br>
+        → 合計 <code>1 ÷ 5/12 = <strong>2.4日</strong></code>
+      </div>
+    </div>
+
+    <!-- ③ 濃度 -->
+    <div class="card orange">
+      <div class="card-title">🧪 濃度・食塩水</div>
+      <div class="triangle-wrap">
+        <div class="tri">
+          <svg viewBox="0 0 130 110">
+            <polygon points="65,8 10,100 120,100" fill="#ffedd5" stroke="#f97316" stroke-width="2.5"/>
+            <line x1="65" y1="8" x2="65" y2="100" stroke="#f97316" stroke-width="1.5" stroke-dasharray="4,3"/>
+          </svg>
+          <div class="tri-top" style="color:#9a3412">食塩<br><small style="font-size:.65rem">（g）</small></div>
+          <div class="tri-bl" style="color:#9a3412">食塩水</div>
+          <div class="tri-br" style="color:#9a3412">濃度<br><small style="font-size:.65rem">(/100)</small></div>
+          <div class="tri-op">× ÷</div>
+        </div>
+        <div class="tri-label">食塩 ＝ 食塩水 × 濃度÷100</div>
+      </div>
+      <div class="frow orange-bg">
+        <code>食塩(g) = 食塩水(g) × 濃度(%) ÷ 100</code><br>
+        <code>濃度(%) = 食塩 ÷ 食塩水 × 100</code>
+      </div>
+      <div class="frow orange-bg">
+        ⚠️ 混ぜるとき → <strong>食塩の量を足す・食塩水も足す</strong><br>
+        例）5%200g + 10%100g =<br>
+        食塩：10+10=20g　食塩水：300g<br>
+        → <code>20÷300×100 ≈ <strong>6.7%</strong></code>
+      </div>
+    </div>
+
+    <!-- ④ 損益 -->
+    <div class="card red">
+      <div class="card-title">💰 損益計算</div>
+      <div class="ratio-bar">
+        <div class="ratio-seg" style="flex:5;background:#ef4444">仕入れ値</div>
+        <div class="ratio-seg" style="flex:1.5;background:#f97316">利益</div>
+      </div>
+      <div style="font-size:.72rem;color:#888;text-align:center;margin-bottom:10px">売値 ＝ 仕入れ値 ＋ 利益</div>
+      <div class="frow red-bg">
+        <code>定価 = 仕入れ × (1 + 利益率/100)</code><br>
+        <code>売値 = 定価 × (1 − 割引率/100)</code><br>
+        <code>利益 = 売値 − 仕入れ値</code>
+      </div>
+      <div class="frow red-bg">
+        例）仕入れ1000円・3割増しの定価・2割引で販売<br>
+        定価 <code>1000×1.3 = 1300円</code><br>
+        売値 <code>1300×0.8 = 1040円</code><br>
+        利益 <code>1040−1000 = <strong>40円</strong></code>
+      </div>
+    </div>
+
+    <!-- ⑤ 確率 -->
+    <div class="card purple">
+      <div class="card-title">🎲 確率</div>
+      <div class="frow purple-bg">
+        <code>確率 = 求める場合の数 ÷ 全体の場合の数</code><br><br>
+        <span class="badge" style="background:#a855f7">順列 nPr</span> <code>n×(n-1)×…×(n-r+1)</code><br>
+        <span class="badge" style="background:#a855f7">組合 nCr</span> <code>nPr ÷ r!</code>
+      </div>
+      <div class="prob-tree">
+コイン2枚投げ（4通り）<br>
+┌ 表─┬ 表　(表表) ← 求めたい<br>
+│　　└ 裏　(表裏)<br>
+└ 裏─┬ 表　(裏表)<br>
+　　　└ 裏　(裏裏)<br>
+→ 2枚とも表 = 1/4
+      </div>
+      <div class="frow purple-bg">
+        ⚠️ <strong>余事象が楽なパターン：「少なくとも1つ」</strong><br>
+        <code>P(少なくとも1つ) = 1 − P(1つもない)</code>
+      </div>
+    </div>
+
+    <!-- ⑥ 集合（ベン図） -->
+    <div class="card teal">
+      <div class="card-title">🔵 集合（ベン図）</div>
+      <div class="venn-wrap">
+        <div class="venn">
+          <svg viewBox="0 0 180 90">
+            <circle cx="70" cy="45" r="38" fill="#bfdbfe" fill-opacity=".6" stroke="#3b82f6" stroke-width="2"/>
+            <circle cx="110" cy="45" r="38" fill="#fed7aa" fill-opacity=".6" stroke="#f97316" stroke-width="2"/>
+            <text x="50" y="48" font-size="11" font-weight="bold" fill="#1d4ed8" text-anchor="middle">A</text>
+            <text x="130" y="48" font-size="11" font-weight="bold" fill="#c2410c" text-anchor="middle">B</text>
+            <text x="90" y="48" font-size="10" font-weight="bold" fill="#5b21b6" text-anchor="middle">A∩B</text>
+          </svg>
+        </div>
+      </div>
+      <div class="frow teal-bg">
+        <code>A∪B = A + B − A∩B</code><br>
+        （AまたはB ＝ A＋B から 重複を引く）<br><br>
+        例）A:30人・B:20人・両方:8人・全体:50人<br>
+        どちらもなし <code>= 50−(30+20−8) = <strong>8人</strong></code>
+      </div>
+      <div class="frow teal-bg">
+        3集合のとき：<br>
+        <code>A∪B∪C = A+B+C − A∩B − B∩C − A∩C + A∩B∩C</code>
+      </div>
+    </div>
+
+    <!-- ⑦ 比・割合 -->
+    <div class="card" style="border-top-color:#eab308">
+      <div class="card-title">⚖️ 比・割合</div>
+      <div class="ratio-bar">
+        <div class="ratio-seg" style="flex:3;background:#3b82f6">3</div>
+        <div class="ratio-seg" style="flex:2;background:#22c55e">2</div>
+      </div>
+      <div style="font-size:.72rem;color:#888;text-align:center;margin-bottom:10px">3:2 → 全体5・青3/5・緑2/5</div>
+      <div class="frow" style="background:#fefce8">
+        <code>割合 = 比較量 ÷ 基準量</code><br>
+        <code>比較量 = 基準量 × 割合</code><br>
+        <code>基準量 = 比較量 ÷ 割合</code><br><br>
+        <strong>比の変換：</strong><br>
+        <code>a:b = c:d</code> → <code>a×d = b×c</code>（外×外＝内×内）
+      </div>
+      <div class="frow" style="background:#fefce8">
+        例）200gの30%は → <code>200×0.3 = <strong>60g</strong></code><br>
+        60は何の25%か → <code>60÷0.25 = <strong>240</strong></code>
+      </div>
+    </div>
+
+    <!-- ⑧ 数列 -->
+    <div class="card pink">
+      <div class="card-title">🔢 数列</div>
+      <div>
+        <div style="font-size:.8rem;font-weight:700;color:#be185d;margin-bottom:4px">等差数列（差が一定）</div>
+        <div class="seq-row">
+          <div class="seq-box">2</div>
+          <div class="seq-arr">→<div class="seq-diff">+3</div></div>
+          <div class="seq-box">5</div>
+          <div class="seq-arr">→<div class="seq-diff">+3</div></div>
+          <div class="seq-box">8</div>
+          <div class="seq-arr">→<div class="seq-diff">+3</div></div>
+          <div class="seq-box">11</div>
+        </div>
+        <div class="frow" style="background:#fdf2f8;margin-bottom:10px">
+          第n項 <code>= 初項 + (n−1) × 公差</code><br>
+          合計 <code>= n × (初項+末項) ÷ 2</code>
+        </div>
+        <div style="font-size:.8rem;font-weight:700;color:#be185d;margin-bottom:4px">等比数列（比が一定）</div>
+        <div class="seq-row">
+          <div class="seq-box">3</div>
+          <div class="seq-arr">→<div class="seq-diff">×2</div></div>
+          <div class="seq-box">6</div>
+          <div class="seq-arr">→<div class="seq-diff">×2</div></div>
+          <div class="seq-box">12</div>
+          <div class="seq-arr">→<div class="seq-diff">×2</div></div>
+          <div class="seq-box">24</div>
+        </div>
+        <div class="frow" style="background:#fdf2f8">
+          第n項 <code>= 初項 × 公比^(n−1)</code>
+        </div>
+      </div>
+    </div>
+
+    <!-- ⑨ 言語コツ -->
+    <div class="card" style="border-top-color:#64748b;grid-column: 1 / -1;">
+      <div class="card-title">📝 言語（国語）の即効コツ</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px">
+        <div>
+          <div style="font-size:.82rem;font-weight:700;color:#334155;margin-bottom:6px">🔤 二語関係の手順</div>
+          <ul class="tip-list">
+            <li><span class="icon">1️⃣</span>関係を日本語で言う（「AはBの一種」など）</li>
+            <li><span class="icon">2️⃣</span>同じ関係の選択肢を選ぶ</li>
+            <li><span class="icon">3️⃣</span>迷ったら具体⇔抽象・対義語・手段⇔目的を疑う</li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-size:.82rem;font-weight:700;color:#334155;margin-bottom:6px">📖 語句の意味・用法</div>
+          <ul class="tip-list">
+            <li><span class="icon">✅</span>接続詞は「前後の関係」で判断（逆接・順接・対比）</li>
+            <li><span class="icon">✅</span>空欄補充は前後の文脈から絞り込む</li>
+            <li><span class="icon">✅</span>同音異義語は「文脈」で選ぶ</li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-size:.82rem;font-weight:700;color:#334155;margin-bottom:6px">⏱️ 時間配分の目安</div>
+          <ul class="tip-list">
+            <li><span class="icon">📌</span>言語：1問あたり60秒以内</li>
+            <li><span class="icon">📌</span>非言語：1問あたり80〜90秒以内</li>
+            <li><span class="icon">📌</span>解けない問題は飛ばして最後に戻る</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /cs-grid -->
+
+  <div style="text-align:center;margin-top:32px">
+    <a href="exam.html" style="display:inline-block;background:var(--primary);color:white;padding:14px 36px;border-radius:999px;font-weight:700;font-size:1rem;text-decoration:none">
+      📝 模擬試験で腕試し →
+    </a>
+  </div>
+
+</main>
+
+<script>
+</script>
+</body>
+</html>
