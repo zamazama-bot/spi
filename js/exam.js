@@ -117,6 +117,9 @@ function renderExamQuestion() {
     </button>`).join('');
 
   document.getElementById('exam-feedback').textContent = '';
+  const expl = document.getElementById('exam-explanation');
+  expl.style.display = 'none';
+  expl.textContent = '';
   document.getElementById('btn-exam-next').style.display = 'none';
 
   ol.querySelectorAll('.opt-btn').forEach(btn => {
@@ -147,6 +150,14 @@ function handleExamAnswer(chosen) {
   fb.textContent = correct ? '✓ 正解' : `✗ 正解：${LABELS[q.answer]}`;
   fb.style.color = correct ? 'var(--success)' : 'var(--error)';
   fb.style.fontWeight = '700';
+
+  if (q.explanation) {
+    const expl = document.getElementById('exam-explanation');
+    expl.textContent = '💡 ' + q.explanation;
+    expl.style.display = 'block';
+    expl.style.borderLeftColor = correct ? 'var(--success)' : 'var(--error)';
+    expl.style.background = correct ? '#f0fdf4' : '#fff1f2';
+  }
 
   document.getElementById('btn-exam-next').style.display = '';
   const isLastQ = currentQ >= sectionQuestions.length - 1;
